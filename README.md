@@ -7,8 +7,7 @@ A full-stack product management application built with **ASP.NET Core Web API**,
 Make sure the following tools are installed:
 
 - [.NET SDK 11](https://dotnet.microsoft.com/download)
-- [Node.js and npm](https://nodejs.org/)
-- [Angular CLI](https://angular.dev/tools/cli)
+- [Node.js](https://nodejs.org/)
 
 ## Running the Application
 
