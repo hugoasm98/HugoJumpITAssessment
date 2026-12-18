@@ -1,0 +1,89 @@
+.menu{
+  height: 75px;
+  width: 100vw;
+  border-bottom: black solid 1px;
+  margin-bottom: 10px;
+  display: flex;
+}
+
+.menu .logo{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgb(158 158 158 / 0.42);
+  width: 25%;
+  height: 100%;
+}
+
+.content{
+  font-size: 20px;
+}
+
+.content>div:first-child, .content>div:last-child{
+  border-bottom: black solid 1px;
+}
+
+.content>div:nth-child(even) {
+  background-color: #c1c1c1;
+}
+
+.actions{
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.actions>.buttons{
+  width: 25%;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.actions input{
+  width: 150px;
+}
+
+.actions>.search{
+  display: flex;
+  width: 75%;
+  gap: 10px;
+}
+
+.separator{
+  width: 1px;
+  background-color: black;
+}
+
+.rowActions{
+  display: flex;
+  gap: 4px;
+}
+
+.rowActions>.bi-trash{
+  color: #b61f1f;
+}
+
+.rowActions>.bi-trash:hover{
+  color: #881818;
+}
+
+.rowActions>.bi-pencil{
+  color: #184b9c;
+}
+
+.rowActions>.bi-pencil:hover{
+  color: #081835;
+}
+
+.rowActions>.bi-box{
+  color: #404040;
+}
+
+.rowActions>.bi-box:hover{
+  color: #000000;
+}
+
+.rowActions>i{
+  cursor: pointer;
+}

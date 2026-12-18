@@ -1,0 +1,10 @@
+{
+  "products":
+  {
+    "root": "products",
+    "decrementStock": "products/{0}/decrement-stock",
+    "addToStock": "products/{0}/add-to-stock",
+    "search": "products/search",
+    "stockLevel": "products/stock-level"
+  }
+}

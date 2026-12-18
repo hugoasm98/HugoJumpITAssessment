@@ -1,0 +1,114 @@
+<div class="menu">
+  <div class="logo">
+    <h4>Hugo Modesto Assessment</h4>
+  </div>
+  <div class="menu_items"></div>
+</div>
+<div class="container">
+  <div class="actions">
+    <div class="search">
+      <input type="text" class="form-control" placeholder="Name" [(ngModel)]="nameSearch" (keydown.enter)="search()">
+      <button type="button" class="btn btn-secondary" (click)="search()">Search</button>
+      <div class="separator"></div>
+      <input type="number" class="form-control" placeholder="Min" [(ngModel)]="minStockSearch" (keydown.enter)="checkStock()">
+      <input type="number" class="form-control" placeholder="Max" [(ngModel)]="maxStockSearch" (keydown.enter)="checkStock()">
+      <button type="button" class="btn btn-secondary" (click)="checkStock()" [disabled]="!isCheckStockValid">Check Stock</button>
+    </div>
+    <div class="buttons">
+      <button type="button" class="btn btn-primary" (click)="openProductModal(productModal)">New Product</button>
+    </div>
+  </div>
+  <div class="content">
+    <div class="row header">
+      <div class="col-1"></div>
+      <div class="col-2">ID</div>
+      <div class="col-7">Name</div>
+      <div class="col-2">Quantity</div>
+    </div>
+    @for (product of products(); track product.id) {
+      <div class="row">
+        <div class="col-1 rowActions">
+          <i class="bi bi-trash" (click)="openProductInRemoveModal(removeProductModal, product)"></i>
+          <i class="bi bi-pencil" (click)="openProductModal(productModal, product)"></i>
+          <i class="bi bi-box" (click)="openProductStorageModal(productStorageModal, product)"></i>
+        </div>
+        <div class="col-2">{{product.id}}</div>
+        <div class="col-7">{{product.name}}</div>
+        <div class="col-2">{{product.quantity}}</div>
+      </div>
+    }
+  </div>
+  <p>Products count: {{ products().length }}</p>
+</div>
+
+<ng-template #productModal let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title">Product Form</h4>
+    <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+  </div>
+  <div class="modal-body">
+    <div class="row">
+      <div class="col-4">
+        <label for="nameInput" class="form-label">Name</label>
+        <input type="text" class="form-control" id="nameInput" [class.is-invalid]="!productInModal.isNameValid" [(ngModel)]="productInModal.name">
+        @if(!productInModal.isNameValid){
+          <div class="invalid-feedback">
+            Please fill in a name.
+          </div>
+        }
+      </div>
+        <div class="col-4">
+          <label for="quantityInput" class="form-label">Quantity</label>
+          <input type="number" class="form-control" id="quantityInput" [class.is-invalid]="!productInModal.isQuantityValid" [(ngModel)]="productInModal.quantity">
+          @if(!productInModal.isQuantityValid){
+            <div class="invalid-feedback">
+              Quantity must be greater than 0.
+            </div>
+          }
+        </div>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-primary" (click)="saveProduct(modal)" [disabled]="!isProductFormValid">Save</button>
+  </div>
+</ng-template>
+
+<ng-template #productStorageModal let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title">Product Storage</h4>
+    <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+  </div>
+  <div class="modal-body">
+    <div class="row">
+      <div class="col-4">
+        <label for="addToStockInput" class="form-label">Add to Stock</label>
+        <input type="number" class="form-control" id="addToStockInput" (keydown)="decrementStock = 0" [(ngModel)]="addToStock">
+      </div>
+      <div class="col-4">
+        <label for="decrementInput" class="form-label">Decrement Stock</label>
+        <input type="number" class="form-control" id="decrementInput" (keydown)="addToStock = 0" [(ngModel)]="decrementStock">
+      </div>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-primary" (click)="saveStorage(modal)" [disabled]="!isProductStorageFormValid">Save</button>
+  </div>
+</ng-template>
+
+<ng-template #removeProductModal let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title">Warning: You are removing a Product</h4>
+    <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+  </div>
+  <div class="modal-body">
+    <h4 class="warning-color">WARNING</h4>
+    <p>Are you sure you want to remove {{productInRemoveModal.name}} from the database?</p>
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="btn btn-danger" (click)="removeProductConfirm(modal)">REMOVE</button>
+    <button type="button" class="btn btn-secondary" (click)="modal.dismiss('Cancel')">Cancel</button>
+
+  </div>
+</ng-template>
+
+<app-toast></app-toast>
