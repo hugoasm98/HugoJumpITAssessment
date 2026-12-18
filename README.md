@@ -48,7 +48,7 @@ The API will start at the URL displayed in the terminal.
 
 ### 2. Frontend – Angular
 
-Open a separate terminal and navigate to the Angular project directory (the directory containing `package.json`).
+Open a separate terminal and navigate to the Angular project directory (ClientApp folder inside backend)
 
 ```bash
 cd HugoZeissAssessment.Client
@@ -63,7 +63,7 @@ npm install
 Start the Angular development server:
 
 ```bash
-ng serve
+npm run start
 ```
 
 Open the application in your browser:
