@@ -11,10 +11,10 @@ namespace HugoZeissAssessment.Controllers;
 [ApiController]
 [EnableCors("AllowAll")]
 [Route("api/products")]
-public class ProductController(AppDbContext context) : ControllerBase
+public class ProductController(AppDbContext context, ProductService productService) : ControllerBase
 {
     private readonly AppDbContext _context = context;
-    private readonly ProductService _productService = new(context);
+    private readonly ProductService _productService = productService;
 
     [HttpGet]
     [Route("")]
@@ -22,8 +22,7 @@ public class ProductController(AppDbContext context) : ControllerBase
     {
         ApiResGetProducts res = new ApiResGetProducts();
         List<Product> products = await _productService.SearchAsync();
-        if(products.Count == 0)
-            return NotFound();
+
         res.Products = products;
         return Ok(res);
     }
@@ -61,6 +60,7 @@ public class ProductController(AppDbContext context) : ControllerBase
         bool isUpdated = await _productService.UpdateAsync(id, product);
         if(!isUpdated)
             return NotFound();
+        await _context.SaveChangesAsync();
         res.Product = product;
         return Ok(res);
     }
@@ -71,9 +71,9 @@ public class ProductController(AppDbContext context) : ControllerBase
     {
         ApiResGetProduct res = new ApiResGetProduct(); 
         Product? product = await _productService.DeleteAsync(id);
-        await _context.SaveChangesAsync();
         if(product == null)
             return NotFound();
+        await _context.SaveChangesAsync();
         res.Product = product;
         return Ok(res);
     }
@@ -85,9 +85,9 @@ public class ProductController(AppDbContext context) : ControllerBase
     {
         ApiResGetProduct res = new ApiResGetProduct(); 
         Product? product = await _productService.DecrementStockAsync(id, quantity);
-        await _context.SaveChangesAsync();
         if(product == null)
             return NotFound();
+        await _context.SaveChangesAsync();
         res.Product = product;
         return Ok(res);
     }
@@ -99,9 +99,9 @@ public class ProductController(AppDbContext context) : ControllerBase
     {
         ApiResGetProduct res = new ApiResGetProduct(); 
         Product? product = await _productService.AddToStockAsync(id, quantity);
-        await _context.SaveChangesAsync();
         if(product == null)
             return NotFound();
+        await _context.SaveChangesAsync();
         res.Product = product;
         return Ok(res);
     }
@@ -112,8 +112,7 @@ public class ProductController(AppDbContext context) : ControllerBase
     {
         ApiResGetProducts res = new ApiResGetProducts();
         List<Product> products = await _productService.SearchAsync(name);
-        if(products.Count == 0)
-            return NotFound();
+
         res.Products = products;
         return Ok(res);
     }
@@ -124,8 +123,7 @@ public class ProductController(AppDbContext context) : ControllerBase
     {
         ApiResGetProducts res = new ApiResGetProducts();
         List<Product> products = await _productService.SearchAsync(null, min, max);
-        if(products.Count == 0)
-            return NotFound();
+
         res.Products = products;
         return Ok(res);
     }

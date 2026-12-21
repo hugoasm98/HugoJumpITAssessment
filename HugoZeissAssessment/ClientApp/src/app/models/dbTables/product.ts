@@ -4,8 +4,8 @@
   quantity?: number;
   name: string;
 
-  constructor(quantity?: number, name?: string) {
-    this.id = 0;
+  constructor(id: number = 0, quantity?: number, name?: string) {
+    this.id = id;
     this.quantity = quantity ?? undefined;
     this.name = name ?? "";
   }

@@ -84,7 +84,6 @@ export class ProductsComponent implements OnInit {
         }
       })
     }
-    this.productInModal = Object.assign(new ProductModel(), product);
   }
 
   openProductStorageModal(content: TemplateRef<any>, product?: ProductModel) {
@@ -147,11 +146,9 @@ export class ProductsComponent implements OnInit {
   removeProductConfirm(modal: any){
     this.productApiService.deleteOne(this.productInRemoveModal.id).subscribe(res => {
       if(res.product){
-        this.products.update(products => {
-          let index = products.findIndex(item => item.id == this.productInRemoveModal.id);
-          products.splice(index, 1);
-          return products;
-        });
+        this.products.update(products =>
+          products.filter(item => item.id !== this.productInRemoveModal.id)
+        );
       }
     });
     modal.dismiss("Save");
