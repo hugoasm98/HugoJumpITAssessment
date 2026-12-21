@@ -3,6 +3,7 @@ using HugoZeissAssessment.DbModels.Tables;
 using HugoZeissAssessment.DTOs.ApiRequests;
 using HugoZeissAssessment.DTOs.ApiResponses;
 using HugoZeissAssessment.Services;
+using HugoZeissAssessment.Services.Interfaces;
 using Microsoft.AspNetCore.Cors;
 using Microsoft.AspNetCore.Mvc;
 
@@ -11,17 +12,17 @@ namespace HugoZeissAssessment.Controllers;
 [ApiController]
 [EnableCors("AllowAll")]
 [Route("api/products")]
-public class ProductController(AppDbContext context, ProductService productService) : ControllerBase
+public class ProductController(AppDbContext context, IProductService productService) : ControllerBase
 {
     private readonly AppDbContext _context = context;
-    private readonly ProductService _productService = productService;
+    private readonly IProductService _productService = productService;
 
     [HttpGet]
     [Route("")]
     public async Task<ActionResult<ApiResGetProducts>> GetProducts()
     {
         ApiResGetProducts res = new ApiResGetProducts();
-        List<Product> products = await _productService.SearchAsync();
+        List<Product> products = await _productService.SearchAsync(null, null, null);
 
         res.Products = products;
         return Ok(res);
@@ -111,7 +112,7 @@ public class ProductController(AppDbContext context, ProductService productServi
     public async Task<ActionResult<ApiResGetProducts>> SearchProducts(string? name)
     {
         ApiResGetProducts res = new ApiResGetProducts();
-        List<Product> products = await _productService.SearchAsync(name);
+        List<Product> products = await _productService.SearchAsync(name, null, null);
 
         res.Products = products;
         return Ok(res);
