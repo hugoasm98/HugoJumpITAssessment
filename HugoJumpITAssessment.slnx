@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="HugoJumpITAssessment.Tests/HugoJumpITAssessment.Tests.csproj" />
+  <Project Path="HugoJumpITAssessment/HugoJumpITAssessment.csproj" />
+</Solution>

@@ -17,7 +17,7 @@ Make sure the following tools are installed:
 Open a terminal and navigate to the backend project directory (the directory containing the `.csproj` file).
 
 ```bash
-cd HugoZeissAssessment
+cd HugoJumpITAssessment
 ```
 
 Restore dependencies:
@@ -51,7 +51,7 @@ The API will start at the URL displayed in the terminal.
 Open a separate terminal and navigate to the Angular project directory (the directory containing `package.json`).
 
 ```bash
-cd HugoZeissAssessment.Client
+cd HugoJumpITAssessment.Client
 ```
 
 Install dependencies:
