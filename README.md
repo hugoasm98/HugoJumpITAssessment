@@ -1,6 +1,7 @@
 # Product Management Assessment
 
 A full-stack product management application built with **ASP.NET Core Web API**, **Angular**, and **SQLite**.
+Unit tests were built with the help of AI.
 
 ## Requirements
 
